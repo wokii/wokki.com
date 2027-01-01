@@ -4,7 +4,7 @@ import GoogleProvider from "next-auth/providers/google";
 import { Resend } from "resend";
 import { WOKKI_DOT_COM } from "./WokkiNodes";
 
-export type UserRole = "元" | "insider" | "outsider" | "妃";
+export type UserRole = "元" | "insider" | "outsider";
 
 const parseCsv = (value?: string) =>
   new Set(
@@ -16,7 +16,6 @@ const parseCsv = (value?: string) =>
 
 const adminEmails = parseCsv(process.env.ADMIN_EMAILS);
 const clientEmails = parseCsv(process.env.CLIENT_EMAILS);
-const feiEmails = parseCsv(process.env.FEI_EMAILS);
 const resendApiKey = process.env.RESEND_API_KEY;
 const statsRecipient = process.env.AUTH_STATS_TO_EMAIL ?? "hanwokki@gmail.com";
 const statsFromEmail =
@@ -67,7 +66,6 @@ const buildCookieOption = (
 const roleOverridesByEmail: Record<string, UserRole> = {
   "hanwokki@gmail.com": "元",
   "seeker.wokki@gmail.com": "元",
-  "christine.huingaman@gmail.com": "妃",
 };
 
 const resolveUserRole = (email?: string | null): UserRole => {
@@ -79,10 +77,6 @@ const resolveUserRole = (email?: string | null): UserRole => {
   const overrideRole = roleOverridesByEmail[normalized];
   if (overrideRole) {
     return overrideRole;
-  }
-
-  if (feiEmails.has(normalized)) {
-    return "妃";
   }
 
   if (adminEmails.has(normalized)) {

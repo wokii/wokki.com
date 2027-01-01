@@ -65,7 +65,6 @@ const colorOptions = [
   "#6366f1", // indigo
   "#8b5cf6", // violet
 ];
-const HIDDEN_PINK = "#f9c5d1";
 const HIDDEN_BLACK = "#111111";
 const HIDDEN_WHITE = "#ffffff";
 
@@ -103,9 +102,19 @@ export default function Header() {
   const [isColorPaletteOpen, setIsColorPaletteOpen] = useState(false);
   const [networkLinks, setNetworkLinks] = useState(defaultNetworkLinks);
   const [didApplyHiddenAccent, setDidApplyHiddenAccent] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
     setNetworkLinks(getNetworkLinks(window.location.host));
+  }, []);
+
+  useEffect(() => {
+    const updateScrolled = () => {
+      setHasScrolled(window.scrollY > 24);
+    };
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
   }, []);
 
   useEffect(() => {
@@ -173,13 +182,7 @@ export default function Header() {
 
   const role = session?.user?.role;
   const hiddenAccent =
-    role === "元"
-      ? theme === "dark"
-        ? HIDDEN_WHITE
-        : HIDDEN_BLACK
-      : role === "妃"
-        ? HIDDEN_PINK
-        : null;
+    role === "元" ? (theme === "dark" ? HIDDEN_WHITE : HIDDEN_BLACK) : null;
   const hasHiddenAccent = Boolean(hiddenAccent);
   const baseRed = colorOptions[0];
   const restColors = colorOptions.slice(1);
@@ -448,7 +451,13 @@ export default function Header() {
       </header>
 
       {pathname === "/" && !isMenuOpen ? (
-        <div className="fixed left-1/2 top-[calc(var(--header-height)-1px)] z-40 w-[min(34rem,calc(100vw-1rem))] -translate-x-1/2">
+        <div
+          className={`fixed left-1/2 top-[calc(var(--header-height)-1px)] z-40 w-[min(34rem,calc(100vw-1rem))] -translate-x-1/2 transition-all duration-300 ${
+            hasScrolled
+              ? "max-md:pointer-events-none max-md:-translate-y-[calc(100%+12px)] max-md:opacity-0"
+              : ""
+          }`}
+        >
           <div className="group relative">
             <div className="translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform md:translate-y-[calc(-100%+6px)] md:group-hover:translate-y-0 md:group-has-[:focus-visible]:translate-y-0">
               <SocialLinksBar

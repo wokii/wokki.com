@@ -38,7 +38,7 @@ export default function Section({
   withTopBorder = true,
   centerContent = true,
   minHeight = "screen",
-  maxHeight = "screen",
+  maxHeight = "none",
   paddingY = "md",
 }: SectionProps) {
   return (

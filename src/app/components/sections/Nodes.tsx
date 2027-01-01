@@ -12,19 +12,17 @@ type KnowledgeNode = {
   parent: number[];
 };
 
-type UserRole = "元" | "insider" | "outsider" | "妃";
+type UserRole = "元" | "insider" | "outsider";
 
 const privilegeRootsByEmail: Record<string, number[]> = {
   "hanwokki@gmail.com": [1],
   "seeker.wokki@gmail.com": [1],
-  "christine.huingaman@gmail.com": [1],
 };
 
 const privilegeRootsByRole: Record<UserRole, number[]> = {
   元: [0],
   insider: [1],
   outsider: [],
-  妃: [1],
 };
 
 const worldviews: Record<string, { label: string; nodes: KnowledgeNode[] }> = {

@@ -101,14 +101,6 @@ export default function ConsultancyHome() {
       profileUrl: "https://www.linkedin.com/in/pfagan87/",
       profileCategory: "LinkedIn",
     },
-    {
-      author: "Christine Hui",
-      role: "Events Executive at Financial Times | Delivering Global B2B Events with Impact | Strategic Marketing",
-      text: "Han is a standout leader and a phenomenal empowerer. In helping me build my personal brand, he demonstrated a remarkable talent for simplifying the complex, turning dense strategy into a clear path for growth. He pairs an obsession with excellence with a genuine trust in his partners. More than just a consultant, Han is someone who deeply invests in the success of those he works with-he is truly a catalyst for achievement.",
-      avatarSrc: "/kindreds/Christine.png",
-      profileUrl: "https://www.linkedin.com/in/christine-huingaman/",
-      profileCategory: "LinkedIn",
-    },
   ];
 
   useEffect(() => {

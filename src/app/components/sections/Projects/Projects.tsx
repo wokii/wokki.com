@@ -19,7 +19,7 @@ export default function Projects() {
   const { projects } = Zen[WOKKI_DOT_COM];
   const projectItems = projects.items;
   const backgroundConfigs = projects.backgrounds;
-  const [flippedCards, setFlippedCards] = useState<number[]>([2, 3]);
+  const [flippedCards, setFlippedCards] = useState<number[]>([3]);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [styleVariant, setStyleVariant] = useState<"classic" | "curation">(
     "curation",

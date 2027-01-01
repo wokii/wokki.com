@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import ThemeToggle from "../components/theme-toggle";
-import ChristineThemeImage from "./christine-theme-image";
 import HeaderYoutubePlayer, {
   type PlaylistItem,
 } from "./header-youtube-player";
@@ -68,15 +67,6 @@ export default function MCNPage() {
       platform: link.platform,
       url: link.url as string,
     }));
-  const christineSocials =
-    wokkiCom.curation.kindreds
-      .find((kindred) => kindred.name.toLowerCase().includes("christine"))
-      ?.links.filter((link) => Boolean(link.url))
-      .map((link) => ({
-        label: link.label,
-        platform: link.label === "抖音" ? "tiktokCn" : link.label.toLowerCase(),
-        url: link.url as string,
-      })) ?? [];
   const youtubePlaylist: PlaylistItem[] = wokkiCom.curation.entries
     .map((entry) => {
       const youtubeLink = entry.links.find(
@@ -254,59 +244,6 @@ export default function MCNPage() {
                   <div className="flex justify-end">
                     <div className="inline-flex flex-wrap gap-1 rounded-full border border-white/22 bg-white/[0.2] px-2 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_8px_24px_rgba(0,0,0,0.2)] backdrop-blur-xl">
                       {wokkiSocials.map((social) => (
-                        <span
-                          key={social.label}
-                          className="group/icon relative inline-flex"
-                        >
-                          <a
-                            href={social.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={`peer ${socialIconClass} text-white/85 hover:text-white`}
-                            aria-label={social.label}
-                          >
-                            <Image
-                              src={iconForPlatform(social.platform)}
-                              alt=""
-                              width={14}
-                              height={14}
-                              className="opacity-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]"
-                              aria-hidden="true"
-                            />
-                          </a>
-                          <span
-                            className={socialTooltipClass}
-                            aria-hidden="true"
-                          >
-                            {social.label}
-                          </span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article className={`group ${rosterCardClass}`}>
-              <ChristineThemeImage />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/20 to-transparent" />
-              <div className="relative z-10 text-white">
-                <p
-                  className="text-[10px] uppercase tracking-[0.36em]"
-                  style={{ color: roster.signedAliasColor }}
-                >
-                  {roster.signedAlias}
-                </p>
-                <p className="mt-2 text-2xl font-semibold leading-none tracking-tight md:text-3xl">
-                  {roster.profileName}
-                </p>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/80">
-                  {roster.profileDescription}
-                </p>
-                <div className="mt-6 border-t border-white/20 pt-7">
-                  <div className="flex justify-end">
-                    <div className="inline-flex flex-wrap gap-1 rounded-full border border-white/22 bg-white/[0.2] px-2 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_8px_24px_rgba(0,0,0,0.2)] backdrop-blur-xl">
-                      {christineSocials.map((social) => (
                         <span
                           key={social.label}
                           className="group/icon relative inline-flex"

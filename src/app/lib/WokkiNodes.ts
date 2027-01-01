@@ -206,14 +206,6 @@ export type MCNWokki = {
   roster: {
     eyebrow: string;
     title: string;
-    signedBadge: string;
-    signedAlias: string;
-    signedAliasColor: string;
-    profileName: string;
-    profileDescription: string;
-    profileStatus: string;
-    profileCtaLabel: string;
-    profileUrl: string;
     nextCardEyebrow: string;
     nextCardTitle: string;
     nextCardDescription: string;
@@ -311,11 +303,7 @@ export const wokkiCom: WokkiCom = {
     summary:
       "With experience across Mathematics, Finance, Economics, AI Startups, Psychology, Music, Media, Consultancy and Design. I bring an Absolutely unique perspective to solving complex problems through technology and aesthetics.",
     contact: {
-      emails: [
-        "self@wokki.com",
-        "christine@wokki.com",
-        "wokkiacross@gmail.com",
-      ],
+      emails: ["self@wokki.com", "wokkiacross@gmail.com"],
       links: [
         {
           platform: "github",
@@ -327,11 +315,6 @@ export const wokkiCom: WokkiCom = {
           description: "LinkedIn",
           url: "https://www.linkedin.com/in/wokki/",
         },
-        // {
-        //   platform: "linkedin",
-        //   description: "Girlfriend's LinkedIn, she is an upcoming influencer.",
-        //   url: "https://www.linkedin.com/in/christine-hui-5697b2270/",
-        // },
         {
           platform: "x",
           description: "X",
@@ -369,18 +352,6 @@ export const wokkiCom: WokkiCom = {
         background: null,
         cardSuit: "♣",
         cardRank: "A",
-      },
-      {
-        id: 2,
-        title: "Digital Twin",
-        shortIntro: "AI, Psychology",
-        description:
-          "A digital twin of myself providing on-demand emotional support to Christine.",
-        link: `https://christine.${WOKKI_DOT_COM}`,
-        image: "/images/insight-system.jpg",
-        background: "HEART",
-        cardSuit: "♥",
-        cardRank: "Q",
       },
       {
         id: 3,
@@ -446,26 +417,6 @@ export const wokkiCom: WokkiCom = {
   },
   curation: {
     kindreds: [
-      {
-        name: "Christine Hui",
-        shortIntro: "Marketing Princess",
-        description: "Christine is 'The Influencer'.",
-        links: [
-          {
-            label: "LinkedIn",
-            url: "https://www.linkedin.com/in/christine-huingaman/",
-          },
-          {
-            label: "TikTok",
-            url: "https://www.tiktok.com/@povchristineie",
-          },
-          {
-            label: "抖音",
-            url: "https://www.douyin.com/user/MS4wLjABAAAA6dlxf0baWEWZ4VQl8tuhWY-J8l4PreD1OkEHzCZS9gw",
-          },
-        ],
-        imageUrl: "/kindreds/Christine.png",
-      },
       {
         name: "Bernát Gábor",
         shortIntro: "PSF Fellow",
@@ -723,13 +674,6 @@ export const consultancyWokki: ConsultancyWokki = {
         summary: "Short breaks every 90 minutes correlate with higher output.",
         createdAt: "2026-01-20T14:00:00Z",
       },
-      {
-        id: "insight-003",
-        email: "christine.huingaman@gmail.com",
-        title: "Momentum check",
-        summary: "Evening sessions are trending upward this month.",
-        createdAt: "2026-01-18T19:40:00Z",
-      },
     ],
     heading: "Your insight records",
     emptyState: "No insight records yet.",
@@ -785,15 +729,6 @@ export const mcnWokki: MCNWokki = {
   roster: {
     eyebrow: "Roster",
     title: "Check out the Crazy Ones",
-    signedBadge: "Signed",
-    signedAlias: "Baby-Blush",
-    signedAliasColor: "#f9c5d1",
-    profileName: "Christine",
-    profileDescription:
-      "Editorial-grade brand operator. Strategic marketing, category-level events, and global B2B narrative impact.",
-    profileStatus: "Signed Influencer",
-    profileCtaLabel: "View profile",
-    profileUrl: "https://www.linkedin.com/in/christine-huingaman/",
     nextCardEyebrow: "Roster",
     nextCardTitle: "Next Signing",
     nextCardDescription: "More talent profiles to be added soon.",
